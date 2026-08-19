@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "28c442924b6d025ab847",
+  "position": {
+    "x": 16.25,
+    "y": 15.625,
+    "z": 3000,
+    "height": 266.875,
+    "width": 258.125
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Gravity - ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Consolas",
+                      "fontStyle": "italic",
+                      "fontSize": "18pt"
+                    }
+                  },
+                  {
+                    "value": "Quantifies how much a player pulls defenders towards them above expected, essentially measuring how much  attention they draw compared to what the spacing on the floor predicts",
+                    "textStyle": {
+                      "fontFamily": "Consolas",
+                      "fontStyle": "italic",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "8b67acb0c65404ce45a6"
+}

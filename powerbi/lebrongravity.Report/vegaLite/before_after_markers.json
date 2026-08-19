@@ -1,0 +1,293 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "title": {
+    "text": "Teammate Usage Before & After LeBron",
+    "fontSize": 75,
+    "font": "consolas",
+    "subtitle": "Season before vs first season together | MIA 2010-11 • CLE 2014-15 • LAL 2018-19",
+    "subtitleFontSize": 25,
+    "subtitleFont": "consolas",
+    "subtitleFontWeight": "bold",
+    "subtitleColor": "darkslategray"
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.PREVIOUS_USG_PCT) && isValid(datum.ARRIVAL_USG_PCT) && isValid(datum.HEADSHOT_DATA_URI)"
+    },
+    {
+      "calculate": "abs(datum.USG_PCT_CHANGE) >= 0.04 ? \"special\" : \"not\"",
+      "as": "SPECIAL"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "PREVIOUS_USG_PCT",
+      "type": "quantitative",
+      "title": "Usage Rate Before LeBron Arrived",
+      "scale": {
+        "domain": [
+          0.08,
+          0.35
+        ]
+      },
+      "axis": {
+        "title": "Usage Rate Before LeBron Arrived",
+        "format": ".0%",
+        "labelFont": "consolas",
+        "labelFontSize": 20,
+        "titleFont": "consolas",
+        "titleFontSize": 40,
+        "titlePadding": 12,
+        "labelPadding": 6,
+        "grid": true,
+        "gridColor": "#CBD5E1",
+        "gridOpacity": 0.55
+      }
+    },
+    "y": {
+      "field": "ARRIVAL_USG_PCT",
+      "type": "quantitative",
+      "title": "Usage Rate In First Season With LeBron",
+      "scale": {
+        "domain": [
+          0.04,
+          0.32
+        ]
+      },
+      "axis": {
+        "title": "Usage Rate In First Season With LeBron",
+        "format": ".0%",
+        "labelFont": "consolas",
+        "labelFontSize": 20,
+        "titleFont": "consolas",
+        "titleFontSize": 40,
+        "titlePadding": 12,
+        "labelPadding": 6,
+        "grid": true,
+        "gridColor": "#CBD5E1",
+        "gridOpacity": 0.55
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "guideX": 0.08,
+            "guideY": 0.08
+          },
+          {
+            "guideX": 0.32,
+            "guideY": 0.32
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "color": "#64748B",
+        "strokeWidth": 2,
+        "strokeDash": [
+          8,
+          6
+        ],
+        "opacity": 0.75
+      },
+      "encoding": {
+        "x": {
+          "field": "guideX",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "guideY",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#6B7280",
+        "strokeWidth": 2,
+        "strokeDash": [
+          8,
+          6
+        ],
+        "opacity": 0.45
+      },
+      "encoding": {
+        "x": {
+          "aggregate": "mean",
+          "field": "PREVIOUS_USG_PCT",
+          "type": "quantitative"
+        },
+        "y": null,
+        "tooltip": [
+          {
+            "aggregate": "mean",
+            "field": "PREVIOUS_USG_PCT",
+            "type": "quantitative",
+            "title": "Average x-axis usage",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#6B7280",
+        "strokeWidth": 2,
+        "strokeDash": [
+          8,
+          6
+        ],
+        "opacity": 0.45
+      },
+      "encoding": {
+        "y": {
+          "aggregate": "mean",
+          "field": "ARRIVAL_USG_PCT",
+          "type": "quantitative"
+        },
+        "x": null,
+        "tooltip": [
+          {
+            "aggregate": "mean",
+            "field": "ARRIVAL_USG_PCT",
+            "type": "quantitative",
+            "title": "Average y-axis usage",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "fill": "black",
+        "opacity": 0.3
+      },
+      "encoding": {
+        "size": {
+          "condition": {
+            "test": "datum.SPECIAL === \"special\"",
+            "value": 200
+          },
+          "value": 140
+        },
+        "xOffset": {
+          "value": -0.8
+        },
+        "yOffset": {
+          "value": 0.7
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "PLAYER_NAME",
+            "type": "nominal",
+            "title": "Player"
+          },
+          {
+            "field": "LEBRON_TEAM",
+            "type": "nominal",
+            "title": "LeBron team"
+          },
+          {
+            "field": "PREVIOUS_TEAM",
+            "type": "nominal",
+            "title": "Previous team"
+          },
+          {
+            "field": "PREVIOUS_SEASON",
+            "type": "nominal",
+            "title": "Previous season"
+          },
+          {
+            "field": "PREVIOUS_USG_PCT",
+            "type": "quantitative",
+            "title": "Usage before",
+            "format": ".1%"
+          },
+          {
+            "field": "ARRIVAL_TEAM",
+            "type": "nominal",
+            "title": "First-season team"
+          },
+          {
+            "field": "ARRIVAL_SEASON",
+            "type": "nominal",
+            "title": "First season together"
+          },
+          {
+            "field": "ARRIVAL_USG_PCT",
+            "type": "quantitative",
+            "title": "Usage with LeBron",
+            "format": ".1%"
+          },
+          {
+            "field": "USG_PCT_CHANGE",
+            "type": "quantitative",
+            "title": "Change",
+            "format": "+.1%"
+          }
+        ],
+        "size": {
+          "condition": {
+            "test": "datum.SPECIAL === \"special\"",
+            "value": 150
+          },
+          "value": 100
+        },
+        "fill": {
+          "condition": {
+            "test": "datum.SPECIAL === \"special\"",
+            "value": "#0059b3"
+          },
+          "value": "dodgerblue"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.SPECIAL === \"special\""
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "font": "consolas",
+        "fontWeight": "bold",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 7,
+        "dy": -1,
+        "fontSize": 15
+      },
+      "encoding": {
+        "text": {
+          "field": "PLAYER_NAME",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "consolas",
+    "view": {
+      "stroke": null
+    }
+  }
+}

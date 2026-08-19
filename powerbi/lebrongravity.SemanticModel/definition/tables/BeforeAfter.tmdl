@@ -1,0 +1,133 @@
+table BeforeAfter
+	lineageTag: 9bc50c6a-e32a-46a7-9274-87a6ce2a4de1
+
+	measure 'Average Usage Before' = AVERAGE(BeforeAfter[PREVIOUS_USG_PCT])
+		formatString: 0.0%
+		lineageTag: 3e204e70-a60b-408e-bbcc-2b7c946b7cc1
+
+	measure 'Average Usage After' = AVERAGE(BeforeAfter[ARRIVAL_USG_PCT])
+		formatString: 0.0%
+		lineageTag: e76738a4-6231-46e7-8a4f-8606d65a514d
+
+	measure 'Average Usage Change' = AVERAGE(BeforeAfter[USG_PCT_CHANGE])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: c2d8193b-bfc3-4ad7-954d-e0981c1f2e98
+
+	measure 'Before After Teammate Count' = DISTINCTCOUNT(BeforeAfter[PLAYER_ID])
+		formatString: 0
+		lineageTag: 73d80588-a843-4634-85c4-b98413866f62
+
+	column PLAYER_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 830b01f5-9c71-442d-89de-7c58dfa2564a
+		summarizeBy: none
+		sourceColumn: PLAYER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLAYER_NAME
+		dataType: string
+		lineageTag: b1910481-17f1-4c41-8800-7c0ae95dd163
+		summarizeBy: none
+		sourceColumn: PLAYER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEBRON_TEAM
+		dataType: string
+		lineageTag: 2f60df42-0ee0-4183-8fb3-0f37fb4fc1d9
+		summarizeBy: none
+		sourceColumn: LEBRON_TEAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREVIOUS_SEASON
+		dataType: string
+		lineageTag: 32a3ef9f-7645-4587-a9c7-5d28f915585f
+		summarizeBy: none
+		sourceColumn: PREVIOUS_SEASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREVIOUS_TEAM
+		dataType: string
+		lineageTag: 58b8c53e-707b-4efd-b034-90ecf065ab89
+		summarizeBy: none
+		sourceColumn: PREVIOUS_TEAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREVIOUS_USG_PCT
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ec4cbc60-c1d1-41b4-90f9-dfd909c01098
+		summarizeBy: average
+		sourceColumn: PREVIOUS_USG_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARRIVAL_SEASON
+		dataType: string
+		lineageTag: 6fa4377c-5579-4a48-8439-c68284397773
+		summarizeBy: none
+		sourceColumn: ARRIVAL_SEASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARRIVAL_TEAM
+		dataType: string
+		lineageTag: cb13ccbe-ea21-434b-a2ee-30170bded24d
+		summarizeBy: none
+		sourceColumn: ARRIVAL_TEAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARRIVAL_USG_PCT
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 393c3e0d-e4e2-49c8-9667-320056656a43
+		summarizeBy: average
+		sourceColumn: ARRIVAL_USG_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column USG_PCT_CHANGE
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: b5100901-93a7-494d-9f90-f3c314fbac70
+		summarizeBy: average
+		sourceColumn: USG_PCT_CHANGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column HEADSHOT_DATA_URI
+		dataType: string
+		lineageTag: 4ddc54b4-9c62-45d6-a168-9b56ef765d55
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: HEADSHOT_DATA_URI
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BeforeAfter = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\juwri\Downloads\nba-analytics\teammate_usage_before_after.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"PLAYER_ID", Int64.Type}, {"PLAYER_NAME", type text}, {"LEBRON_TEAM", type text}, {"PREVIOUS_SEASON", type text}, {"PREVIOUS_TEAM", type text}, {"PREVIOUS_USG_PCT", type number}, {"ARRIVAL_SEASON", type text}, {"ARRIVAL_TEAM", type text}, {"ARRIVAL_USG_PCT", type number}, {"USG_PCT_CHANGE", type number}}),
+				    HeadshotSource = Csv.Document(File.Contents("C:\Users\juwri\Downloads\nba-analytics\teammate_headshots_powerbi.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Headshot Headers" = Table.PromoteHeaders(HeadshotSource, [PromoteAllScalars=true]),
+				    #"Headshot Types" = Table.TransformColumnTypes(#"Headshot Headers", {{"PLAYER_ID", Int64.Type}, {"HEADSHOT_DATA_URI", type text}}),
+				    #"Merged Headshots" = Table.NestedJoin(#"Changed Type", {"PLAYER_ID"}, #"Headshot Types", {"PLAYER_ID"}, "Headshot", JoinKind.LeftOuter),
+				    #"Expanded Headshot" = Table.ExpandTableColumn(#"Merged Headshots", "Headshot", {"HEADSHOT_DATA_URI"}, {"HEADSHOT_DATA_URI"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded Headshot", each [PREVIOUS_USG_PCT] > 0),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [ARRIVAL_USG_PCT] > 0)
+				in
+				    #"Filtered Rows1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

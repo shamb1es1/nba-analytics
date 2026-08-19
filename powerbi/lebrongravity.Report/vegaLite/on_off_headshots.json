@@ -1,0 +1,238 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "title": {
+    "text": "Teammate Usage With LeBron On & Off Court",
+    "fontSize": 75,
+    "font": "consolas",
+    "subtitle": "Same-player on/off splits | MIA 2010-11 • CLE 2014-15 • LAL 2018-19",
+    "subtitleFontSize": 25,
+    "subtitleFont": "consolas",
+    "subtitleFontWeight": "bold",
+    "subtitleColor": "darkslategray"
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.LEBRON_ON_USG_PCT) && isValid(datum.LEBRON_OFF_USG_PCT) && isValid(datum.HEADSHOT_DATA_URI)"
+    },
+    {
+      "calculate": "abs(datum.OFF_MINUS_ON_USG_PCT) >= 0.04 ? \"special\" : \"not\"",
+      "as": "SPECIAL"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "LEBRON_ON_USG_PCT",
+      "type": "quantitative",
+      "title": "Usage Rate With LeBron On Court",
+      "scale": {
+        "domain": [
+          0,
+          0.3
+        ]
+      },
+      "axis": {
+        "title": "Usage Rate With LeBron On Court",
+        "format": ".0%",
+        "labelFont": "consolas",
+        "labelFontSize": 20,
+        "titleFont": "consolas",
+        "titleFontSize": 40,
+        "titlePadding": 12,
+        "labelPadding": 6,
+        "grid": true,
+        "gridColor": "#CBD5E1",
+        "gridOpacity": 0.55
+      }
+    },
+    "y": {
+      "field": "LEBRON_OFF_USG_PCT",
+      "type": "quantitative",
+      "title": "Usage Rate With LeBron Off Court",
+      "scale": {
+        "domain": [
+          0.04,
+          0.42
+        ]
+      },
+      "axis": {
+        "title": "Usage Rate With LeBron Off Court",
+        "format": ".0%",
+        "labelFont": "consolas",
+        "labelFontSize": 20,
+        "titleFont": "consolas",
+        "titleFontSize": 40,
+        "titlePadding": 12,
+        "labelPadding": 6,
+        "grid": true,
+        "gridColor": "#CBD5E1",
+        "gridOpacity": 0.55
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "guideX": 0.04,
+            "guideY": 0.04
+          },
+          {
+            "guideX": 0.3,
+            "guideY": 0.3
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "color": "#64748B",
+        "strokeWidth": 2,
+        "strokeDash": [
+          8,
+          6
+        ],
+        "opacity": 0.75
+      },
+      "encoding": {
+        "x": {
+          "field": "guideX",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "guideY",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#6B7280",
+        "strokeWidth": 2,
+        "strokeDash": [
+          8,
+          6
+        ],
+        "opacity": 0.45
+      },
+      "encoding": {
+        "x": {
+          "aggregate": "mean",
+          "field": "LEBRON_ON_USG_PCT",
+          "type": "quantitative"
+        },
+        "y": null,
+        "tooltip": [
+          {
+            "aggregate": "mean",
+            "field": "LEBRON_ON_USG_PCT",
+            "type": "quantitative",
+            "title": "Average x-axis usage",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#6B7280",
+        "strokeWidth": 2,
+        "strokeDash": [
+          8,
+          6
+        ],
+        "opacity": 0.45
+      },
+      "encoding": {
+        "y": {
+          "aggregate": "mean",
+          "field": "LEBRON_OFF_USG_PCT",
+          "type": "quantitative"
+        },
+        "x": null,
+        "tooltip": [
+          {
+            "aggregate": "mean",
+            "field": "LEBRON_OFF_USG_PCT",
+            "type": "quantitative",
+            "title": "Average y-axis usage",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "image",
+        "width": 55,
+        "height": 40,
+        "aspect": true,
+        "align": "center",
+        "baseline": "middle"
+      },
+      "encoding": {
+        "url": {
+          "field": "HEADSHOT_DATA_URI",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "PLAYER_NAME",
+            "type": "nominal",
+            "title": "Player"
+          },
+          {
+            "field": "LEBRON_TEAM",
+            "type": "nominal",
+            "title": "Team"
+          },
+          {
+            "field": "ARRIVAL_SEASON",
+            "type": "nominal",
+            "title": "Season"
+          },
+          {
+            "field": "LEBRON_ON_MIN",
+            "type": "quantitative",
+            "title": "Minutes with LeBron",
+            "format": ".1f"
+          },
+          {
+            "field": "LEBRON_ON_USG_PCT",
+            "type": "quantitative",
+            "title": "Usage with LeBron on",
+            "format": ".1%"
+          },
+          {
+            "field": "LEBRON_OFF_MIN",
+            "type": "quantitative",
+            "title": "Minutes with LeBron off",
+            "format": ".1f"
+          },
+          {
+            "field": "LEBRON_OFF_USG_PCT",
+            "type": "quantitative",
+            "title": "Usage with LeBron off",
+            "format": ".1%"
+          },
+          {
+            "field": "OFF_MINUS_ON_USG_PCT",
+            "type": "quantitative",
+            "title": "Off minus on",
+            "format": "+.1%"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "consolas",
+    "view": {
+      "stroke": null
+    }
+  }
+}

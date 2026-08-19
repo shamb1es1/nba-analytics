@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "lebrongravity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2d572250-b287-4b08-bfef-d1c180d7cfcf"
+  }
+}

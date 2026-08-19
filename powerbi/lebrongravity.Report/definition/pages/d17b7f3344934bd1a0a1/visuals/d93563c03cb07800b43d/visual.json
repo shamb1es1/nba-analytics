@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "d93563c03cb07800b43d",
+  "position": {
+    "x": 188.73779803197527,
+    "y": 185.74600863442257,
+    "z": 4000,
+    "height": 164.58380329348068,
+    "width": 258.13670200766973,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Usage Rate - ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Consolas",
+                      "fontStyle": "italic",
+                      "fontSize": "18pt"
+                    }
+                  },
+                  {
+                    "value": "Estimates the percentage of team plays used by a player while he was on the floor",
+                    "textStyle": {
+                      "fontFamily": "Consolas",
+                      "fontStyle": "italic",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

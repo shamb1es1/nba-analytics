@@ -23,25 +23,11 @@
                       "Entity": "gravity"
                     }
                   },
-                  "Property": "special"
+                  "Property": "on_ball_special"
                 }
               },
-              "queryRef": "gravity.special",
-              "nativeQueryRef": "special"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "gravity"
-                    }
-                  },
-                  "Property": "AVGGRAVITYSCORE"
-                }
-              },
-              "queryRef": "Sum(gravity.AVGGRAVITYSCORE)",
-              "nativeQueryRef": "AVGGRAVITYSCORE"
+              "queryRef": "gravity.on_ball_special",
+              "nativeQueryRef": "on_ball_special"
             },
             {
               "field": {
@@ -65,11 +51,11 @@
                       "Entity": "gravity"
                     }
                   },
-                  "Property": "PTS"
+                  "Property": "HEADSHOT_DATA_URI"
                 }
               },
-              "queryRef": "Sum(gravity.PTS)",
-              "nativeQueryRef": "PTS"
+              "queryRef": "gravity.HEADSHOT_DATA_URI",
+              "nativeQueryRef": "HEADSHOT_DATA_URI"
             },
             {
               "field": {
@@ -79,11 +65,25 @@
                       "Entity": "gravity"
                     }
                   },
-                  "Property": "HEADSHOT_DATA_URI"
+                  "Property": "AVGONBALLINTERIORGRAVITYSCORE"
                 }
               },
-              "queryRef": "gravity.HEADSHOT_DATA_URI",
-              "nativeQueryRef": "HEADSHOT_DATA_URI"
+              "queryRef": "Sum(gravity.AVGONBALLINTERIORGRAVITYSCORE)",
+              "nativeQueryRef": "AVGONBALLINTERIORGRAVITYSCORE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gravity"
+                    }
+                  },
+                  "Property": "AVGONBALLPERIMETERGRAVITYSCORE"
+                }
+              },
+              "queryRef": "Sum(gravity.AVGONBALLPERIMETERGRAVITYSCORE)",
+              "nativeQueryRef": "AVGONBALLPERIMETERGRAVITYSCORE"
             }
           ]
         }
@@ -98,7 +98,7 @@
                     "Entity": "gravity"
                   }
                 },
-                "Property": "special"
+                "Property": "on_ball_special"
               }
             },
             "direction": "Ascending"
@@ -121,7 +121,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\r\n  \"data\": {\r\n    \"name\": \"dataset\"\r\n  },\r\n  \"title\": {\r\n    \"text\": \"Average Gravity by PPG\",\r\n    \"fontSize\": 75,\r\n    \"font\": \"consolas\",\r\n    \"subtitle\": \"2024-25 NBA Season | All data available players\",\r\n    \"subtitleFontSize\": 25,\r\n    \"subtitleFont\": \"consolas\",\r\n    \"subtitleFontWeight\": \"bold\",\r\n    \"subtitleColor\": \"darkslategray\"\r\n  },\r\n  \"encoding\": {\r\n    \"y\": {\r\n      \"field\": \"AVGGRAVITYSCORE\",\r\n      \"type\": \"quantitative\",\r\n      \"title\": \"Average Gravity Score\",\r\n      \"axis\": {\r\n        \"titleFont\": \"consolas\",\r\n        \"labelFont\": \"consolas\",\r\n        \"labelFontSize\": 20,\r\n        \"titleFontSize\": 40,\r\n        \"titlePadding\": 12,\r\n        \"labelPadding\": 6\r\n      }\r\n    },\r\n    \"x\": {\r\n      \"field\": \"PTS\",\r\n      \"type\": \"quantitative\",\r\n      \"title\": \"Points Per Game\",\r\n      \"axis\": {\r\n        \"titleFont\": \"consolas\",\r\n        \"labelFont\": \"consolas\",\r\n        \"labelFontSize\": 20,\r\n        \"titleFontSize\": 40,\r\n        \"titlePadding\": 12,\r\n        \"labelPadding\": 6\r\n      }\r\n    }\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"rule\",\r\n        \"color\": \"#6B7280\",\r\n        \"strokeWidth\": 2,\r\n        \"strokeDash\": [\r\n          8,\r\n          6\r\n        ],\r\n        \"opacity\": 0.8\r\n      },\r\n      \"encoding\": {\r\n        \"x\": {\r\n          \"aggregate\": \"mean\",\r\n          \"field\": \"PTS\",\r\n          \"type\": \"quantitative\"\r\n        },\r\n        \"y\": null,\r\n        \"tooltip\": [\r\n          {\r\n            \"aggregate\": \"mean\",\r\n            \"field\": \"PTS\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Mean Points Per Game\",\r\n            \"format\": \".2f\"\r\n          }\r\n        ]\r\n      },\r\n      \"encoding\": {\r\n        \"x\": {\r\n          \"aggregate\": \"mean\",\r\n          \"field\": \"PTS\",\r\n          \"type\": \"quantitative\"\r\n        },\r\n        \"y\": null,\r\n        \"tooltip\": [\r\n          {\r\n            \"aggregate\": \"mean\",\r\n            \"field\": \"PTS\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Mean Points Per Game\",\r\n            \"format\": \".2f\"\r\n          }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"rule\",\r\n        \"color\": \"#6B7280\",\r\n        \"strokeWidth\": 2,\r\n        \"strokeDash\": [\r\n          8,\r\n          6\r\n        ],\r\n        \"opacity\": 0.8\r\n      },\r\n      \"encoding\": {\r\n        \"y\": {\r\n          \"aggregate\": \"mean\",\r\n          \"field\": \"AVGGRAVITYSCORE\",\r\n          \"type\": \"quantitative\"\r\n        },\r\n        \"x\": null,\r\n        \"tooltip\": [\r\n          {\r\n            \"aggregate\": \"mean\",\r\n            \"field\": \"AVGGRAVITYSCORE\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Mean Gravity Score\",\r\n            \"format\": \".2f\"\r\n          }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"image\",\r\n        \"width\": 55,\r\n        \"height\": 40,\r\n        \"aspect\": true,\r\n        \"align\": \"center\",\r\n        \"baseline\": \"middle\"\r\n      },\r\n      \"encoding\": {\r\n        \"url\": {\r\n          \"field\": \"HEADSHOT_DATA_URI\",\r\n          \"type\": \"nominal\"\r\n        },\r\n        \"tooltip\": [\r\n          {\r\n            \"field\": \"name\",\r\n            \"type\": \"nominal\",\r\n            \"title\": \"Player\"\r\n          },\r\n          {\r\n            \"field\": \"PTS\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Points Per Game\"\r\n          },\r\n          {\r\n            \"field\": \"AVGGRAVITYSCORE\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Average Gravity\"\r\n          }\r\n        ]\r\n      }\r\n    }\r\n  ]\r\n}'"
+                  "Value": "'{\r\n  \"data\": {\r\n    \"name\": \"dataset\"\r\n  },\r\n  \"title\": {\r\n    \"text\": \"On Ball Gravity By Region\",\r\n    \"fontSize\": 75,\r\n    \"font\": \"consolas\",\r\n    \"subtitle\": \"2025-26 NBA Regular Season | All data available players\",\r\n    \"subtitleFontSize\": 25,\r\n    \"subtitleFont\": \"consolas\",\r\n    \"subtitleFontWeight\": \"bold\",\r\n    \"subtitleColor\": \"darkslategray\"\r\n  },\r\n  \"encoding\": {\r\n    \"y\": {\r\n      \"field\": \"AVGONBALLPERIMETERGRAVITYSCORE\",\r\n      \"type\": \"quantitative\",\r\n      \"title\": \"Average On Ball Perimeter Gravity Score\",\r\n      \"axis\": {\r\n        \"titleFont\": \"consolas\",\r\n        \"labelFont\": \"consolas\",\r\n        \"labelFontSize\": 20,\r\n        \"titleFontSize\": 40,\r\n        \"titlePadding\": 12,\r\n        \"labelPadding\": 6\r\n      }\r\n    },\r\n    \"x\": {\r\n      \"field\": \"AVGONBALLINTERIORGRAVITYSCORE\",\r\n      \"type\": \"quantitative\",\r\n      \"title\": \"Average On Ball Interior Gravity Score\",\r\n      \"axis\": {\r\n        \"titleFont\": \"consolas\",\r\n        \"labelFont\": \"consolas\",\r\n        \"labelFontSize\": 20,\r\n        \"titleFontSize\": 40,\r\n        \"titlePadding\": 12,\r\n        \"labelPadding\": 6\r\n      }\r\n    }\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"rule\",\r\n        \"color\": \"#6B7280\",\r\n        \"strokeWidth\": 2,\r\n        \"strokeDash\": [\r\n          8,\r\n          6\r\n        ],\r\n        \"opacity\": 0.8\r\n      },\r\n      \"encoding\": {\r\n        \"x\": {\r\n          \"aggregate\": \"mean\",\r\n          \"field\": \"AVGONBALLINTERIORGRAVITYSCORE\",\r\n          \"type\": \"quantitative\"\r\n        },\r\n        \"y\": null,\r\n        \"tooltip\": [\r\n          {\r\n            \"aggregate\": \"mean\",\r\n            \"field\": \"AVGONBALLINTERIORGRAVITYSCORE\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Average On Ball Interior Gravity Score\",\r\n            \"format\": \".2f\"\r\n          }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"rule\",\r\n        \"color\": \"#6B7280\",\r\n        \"strokeWidth\": 2,\r\n        \"strokeDash\": [\r\n          8,\r\n          6\r\n        ],\r\n        \"opacity\": 0.8\r\n      },\r\n      \"encoding\": {\r\n        \"y\": {\r\n          \"aggregate\": \"mean\",\r\n          \"field\": \"AVGONBALLPERIMETERGRAVITYSCORE\",\r\n          \"type\": \"quantitative\"\r\n        },\r\n        \"x\": null,\r\n        \"tooltip\": [\r\n          {\r\n            \"aggregate\": \"mean\",\r\n            \"field\": \"AVGONBALLPERIMETERGRAVITYSCORE\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Average On Ball Perimeter Gravity Score\",\r\n            \"format\": \".2f\"\r\n          }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": {\r\n        \"type\": \"image\",\r\n        \"width\": 55,\r\n        \"height\": 40,\r\n        \"aspect\": true,\r\n        \"align\": \"center\",\r\n        \"baseline\": \"middle\"\r\n      },\r\n      \"encoding\": {\r\n        \"url\": {\r\n          \"field\": \"HEADSHOT_DATA_URI\",\r\n          \"type\": \"nominal\"\r\n        },\r\n        \"tooltip\": [\r\n          {\r\n            \"field\": \"name\",\r\n            \"type\": \"nominal\",\r\n            \"title\": \"Player\"\r\n          },\r\n          {\r\n            \"field\": \"AVGONBALLINTERIORGRAVITYSCORE\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Average On Ball Interior Gravity Score\"\r\n          },\r\n          {\r\n            \"field\": \"AVGONBALLPERIMETERGRAVITYSCORE\",\r\n            \"type\": \"quantitative\",\r\n            \"title\": \"Average On Ball Perimeter Gravity Score\"\r\n          }\r\n        ]\r\n      }\r\n    }\r\n  ]\r\n}'"
                 }
               }
             },

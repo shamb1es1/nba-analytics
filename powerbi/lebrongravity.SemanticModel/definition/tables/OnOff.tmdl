@@ -1,0 +1,127 @@
+table OnOff
+	lineageTag: 1dde6300-09d9-4b19-b686-b18e0378668d
+
+	measure 'Average Usage LeBron On' = AVERAGE(OnOff[LEBRON_ON_USG_PCT])
+		formatString: 0.0%
+		lineageTag: 370484ac-a6a2-4e4a-bd54-346e849340ea
+
+	measure 'Average Usage LeBron Off' = AVERAGE(OnOff[LEBRON_OFF_USG_PCT])
+		formatString: 0.0%
+		lineageTag: a3f08873-0440-465f-a70b-93a53f97b09b
+
+	measure 'Average Off Minus On' = AVERAGE(OnOff[OFF_MINUS_ON_USG_PCT])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 5e211386-025c-4eab-870b-0ac49b8bc934
+
+	measure 'On Off Teammate Count' = DISTINCTCOUNT(OnOff[PLAYER_ID])
+		formatString: 0
+		lineageTag: 8ded5a36-5844-4016-a70f-a90d32072ef0
+
+	column PLAYER_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fe2db91-0982-4800-89dd-90bb6890ea2f
+		summarizeBy: none
+		sourceColumn: PLAYER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLAYER_NAME
+		dataType: string
+		lineageTag: 61823c9c-d67c-4eca-81e0-94fc3a6da618
+		summarizeBy: none
+		sourceColumn: PLAYER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEBRON_TEAM
+		dataType: string
+		lineageTag: 69332211-4d4d-417b-a57d-9958084add21
+		summarizeBy: none
+		sourceColumn: LEBRON_TEAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARRIVAL_SEASON
+		dataType: string
+		lineageTag: 231745b1-3a3b-41e0-b7b0-a29094da7a8c
+		summarizeBy: none
+		sourceColumn: ARRIVAL_SEASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEBRON_ON_MIN
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5372b03c-c5d3-4918-9280-c4697dcfa754
+		summarizeBy: average
+		sourceColumn: LEBRON_ON_MIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEBRON_ON_USG_PCT
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 702be3f8-005a-4c97-9d77-792006d69612
+		summarizeBy: average
+		sourceColumn: LEBRON_ON_USG_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEBRON_OFF_MIN
+		dataType: double
+		formatString: 0.0
+		lineageTag: db283b83-08ae-447a-8179-e40f9ea17fe2
+		summarizeBy: average
+		sourceColumn: LEBRON_OFF_MIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEBRON_OFF_USG_PCT
+		dataType: double
+		formatString: 0.0%
+		lineageTag: bb81ece2-f8d2-4b3e-b663-09a02dc5ddc9
+		summarizeBy: average
+		sourceColumn: LEBRON_OFF_USG_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column OFF_MINUS_ON_USG_PCT
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: fc00029e-8bcc-4581-a17a-b2a463bff45e
+		summarizeBy: average
+		sourceColumn: OFF_MINUS_ON_USG_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column HEADSHOT_DATA_URI
+		dataType: string
+		lineageTag: f763fd1c-989d-4d82-a3fc-b46bd3c28643
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: HEADSHOT_DATA_URI
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OnOff = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\juwri\Downloads\nba-analytics\teammate_usage_lebron_on_off.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"PLAYER_ID", Int64.Type}, {"PLAYER_NAME", type text}, {"LEBRON_TEAM", type text}, {"ARRIVAL_SEASON", type text}, {"LEBRON_ON_MIN", type number}, {"LEBRON_ON_USG_PCT", type number}, {"LEBRON_OFF_MIN", type number}, {"LEBRON_OFF_USG_PCT", type number}, {"OFF_MINUS_ON_USG_PCT", type number}}),
+				    HeadshotSource = Csv.Document(File.Contents("C:\Users\juwri\Downloads\nba-analytics\teammate_headshots_powerbi.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Headshot Headers" = Table.PromoteHeaders(HeadshotSource, [PromoteAllScalars=true]),
+				    #"Headshot Types" = Table.TransformColumnTypes(#"Headshot Headers", {{"PLAYER_ID", Int64.Type}, {"HEADSHOT_DATA_URI", type text}}),
+				    #"Merged Headshots" = Table.NestedJoin(#"Changed Type", {"PLAYER_ID"}, #"Headshot Types", {"PLAYER_ID"}, "Headshot", JoinKind.LeftOuter),
+				    #"Expanded Headshot" = Table.ExpandTableColumn(#"Merged Headshots", "Headshot", {"HEADSHOT_DATA_URI"}, {"HEADSHOT_DATA_URI"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded Headshot", each [LEBRON_ON_MIN] > 0),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [LEBRON_OFF_MIN] > 0)
+				in
+				    #"Filtered Rows1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
